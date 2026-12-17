@@ -1,2 +1,24 @@
 # ironpulse-security-review
-Security review of IronPulse Fitness portal using PortSwigger practice labs.
+
+Security review of IronPulse Fitness's member portal features (login,
+class search, profiles) using PortSwigger Web Security Academy practice labs.
+
+## Scope and safety
+All testing was done only on PortSwigger Web Security Academy lab sites.
+No other website, and no real IronPulse system, was tested.
+
+## Solved labs
+
+| # | Lab name | Type | Input used | What it showed | Fix for IronPulse developers |
+|---|----------|------|-----------|----------------|------------------------------|
+| 1 | SQL injection vulnerability in WHERE clause allowing retrieval of hidden data | SQLi | `'+OR+1=1--` added to the category filter | Hidden/unreleased items were returned in the results | Use parameterized queries, never build SQL from user input |
+| 2 | SQL injection vulnerability allowing login bypass | SQLi | `administrator'--` as username, any password | Logged in as administrator with no password check | Use parameterized queries so user input is never part of the SQL text |
+| 3 | Reflected XSS into HTML context with nothing encoded | XSS | `<script>alert(1)</script>` in search box | Alert box popped up, lab marked Solved | Encode user input before inserting it into HTML |
+| 4 | Stored XSS into HTML context with nothing encoded | XSS | `<script>alert(1)</script>` in blog comment | Alert fired on reload for any visitor, lab marked Solved | Encode user input before inserting into HTML; never trust stored content |
+| 5 | DOM XSS in document.write sink using source location.search | XSS (DOM-based) | `"><script>alert(1)</script>` in the `search` URL parameter | Alert fired on page load, lab marked Solved | Avoid document.write with unencoded data; encode for the HTML-attribute context |
+
+## Evidence
+Screenshots and full write-ups for each lab are in the [findings](findings/) folder.
+
+## Tools
+PortSwigger Web Security Academy, browser developer tools, GitHub.
