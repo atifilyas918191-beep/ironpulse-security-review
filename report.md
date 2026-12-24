@@ -25,3 +25,19 @@ password, and was logged in as administrator.
 
 **Fix:** Use parameterized queries, so typed text is never treated
 as part of the database command.
+
+### F3: Admin panel is open to normal users (High)
+**What is wrong:** The site does not check for an admin role before
+showing the admin page.
+
+**Why it matters:** A member could use staff functions, such as
+deleting other accounts.
+
+**Evidence:** PortSwigger access control lab. I found
+`/administrator-panel` listed in `/robots.txt`, opened it as a normal
+user, and was able to delete another user's account.
+
+![Admin panel evidence](evidence/ac04-solved.png)
+
+**Fix:** Check the admin role on the server for every admin page and
+action. A hidden address is not protection.
