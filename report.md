@@ -36,10 +36,11 @@ being requested.
 `wiener`, I changed `id=wiener` to `id=carlos` in the address and saw
 carlos's account. A long, random ID did not stop this either.
 
-![Account access evidence](evidence/ac01.png)
+![Account access evidence](evidence/ac01-solved.png)
 
 **Fix:** On the server, check that the logged-in user owns the
 record before showing it.
+
 ### F3: Admin panel is open to normal users (High)
 **What is wrong:** The site does not check for an admin role before
 showing the admin page.
