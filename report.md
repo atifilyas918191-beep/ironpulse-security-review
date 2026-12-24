@@ -105,3 +105,18 @@ the category in the address, and hidden, unreleased items appeared.
 ![Hidden items evidence](findings/lab1-sqli-hidden-data.png)
 
 **Fix:** Use parameterized queries for every search and filter.
+
+### F7: A script saved in a comment runs for every visitor (High)
+**What is wrong:** Comments are shown on the page without being
+made safe first.
+
+**Why it matters:** An attacker's script could run in other members'
+browsers and act as them.
+
+**Evidence:** PortSwigger XSS lab. I posted `<script>alert(1)</script>`
+as a comment, and the alert ran when the post was opened again.
+
+![Stored script evidence](findings/lab4-xss-stored-comment.png)
+
+**Fix:** Encode user text before showing it, including text already
+saved in the database.
