@@ -37,3 +37,14 @@ carlos's account. A long, random ID did not stop this either.
 
 **Fix:** On the server, check that the logged-in user owns the
 record before showing it.
+
+## Final report (Task 4)
+- [Findings report](report.md)
+- [Secure coding checklist](checklist.md)
+
+This pack covers Task 1 (this repo),
+[Task 2 log check](https://github.com/atifilyas918191-beep/ironpulse-log-check)
+and [Task 3 access control](https://github.com/atifilyas918191-beep/ironpulse-task3-access-control).
+
+All data in this review is sample or practice lab data. No real
+IronPulse systems or customer data were used.
