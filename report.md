@@ -73,3 +73,21 @@ a real login page.
 **Fix:** Limit failed logins by account and IP address, add
 multi-factor login, and alert on a success after many failures.
 Reset the password if this happens to a real account.
+
+### F5: Other users' chat transcripts can be downloaded (High)
+**What is wrong:** The site gives out a transcript file without
+checking who it belongs to.
+
+**Why it matters:** Private messages and any details typed into them
+could be read by someone else.
+
+**Evidence:** PortSwigger access control lab. I requested
+`/download-transcript/1.txt` and received another user's transcript,
+which contained a password. The login with that password was rejected,
+so the lab is not marked solved, but the file was opened without
+permission.
+
+![Transcript download evidence](evidence/ac03.png)
+
+**Fix:** Check that the logged-in user owns the file before sending
+it, and never store passwords in chat logs.
