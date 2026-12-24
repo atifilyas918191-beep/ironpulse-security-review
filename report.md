@@ -91,3 +91,17 @@ permission.
 
 **Fix:** Check that the logged-in user owns the file before sending
 it, and never store passwords in chat logs.
+
+### F6: Hidden items can be revealed by changing the filter (High)
+**What is wrong:** The category filter is put straight into the
+database query.
+
+**Why it matters:** Someone could see items or records that should be
+hidden.
+
+**Evidence:** PortSwigger SQL injection lab. I added `'+OR+1=1--` to
+the category in the address, and hidden, unreleased items appeared.
+
+![Hidden items evidence](findings/lab1-sqli-hidden-data.png)
+
+**Fix:** Use parameterized queries for every search and filter.
