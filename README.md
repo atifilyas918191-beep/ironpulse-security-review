@@ -23,21 +23,6 @@ Screenshots and full write-ups for each lab are in the [findings](findings/) fol
 ## Tools
 PortSwigger Web Security Academy, browser developer tools, GitHub.
 
-### F2: Members can open other accounts (High)
-**What is wrong:** The site does not check who owns the account
-being requested.
-
-**Why it matters:** A member could see another member's private details.
-
-**Evidence:** PortSwigger access control labs. While logged in as
-`wiener`, I changed `id=wiener` to `id=carlos` in the address and saw
-carlos's account. A long, random ID did not stop this either.
-
-![Account access evidence](evidence/ac01.png)
-
-**Fix:** On the server, check that the logged-in user owns the
-record before showing it.
-
 ## Final report (Task 4)
 - [Findings report](report.md)
 - [Secure coding checklist](checklist.md)
