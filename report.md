@@ -120,3 +120,22 @@ as a comment, and the alert ran when the post was opened again.
 
 **Fix:** Encode user text before showing it, including text already
 saved in the database.
+
+### F8: Scripts can run through the search feature (Medium)
+**What is wrong:** The search text is put into the page without
+being made safe.
+
+**Why it matters:** An attacker could send a member a crafted link
+that runs a script in their browser.
+
+**Evidence:** Two PortSwigger XSS labs. In the first, typing
+`<script>alert(1)</script>` in the search box showed an alert. In the
+second, `"><script>alert(1)</script>` in the `search` part of the
+address did the same when the page loaded.
+
+![Search box evidence](findings/lab3-xss-reflected-search.png)
+
+![Address bar evidence](findings/lab5-dom-xss-search.png)
+
+**Fix:** Encode search text before showing it, and do not use
+`document.write` with user input.
