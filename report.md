@@ -55,3 +55,21 @@ user, and was able to delete another user's account.
 
 **Fix:** Check the admin role on the server for every admin page and
 action. A hidden address is not protection.
+
+### F4: Password guessing can be spotted in the login log (High)
+**What is wrong:** One address tried one account's password many
+times and then got in.
+
+**Why it matters:** If the login does not limit attempts, someone
+could guess a member's password and take over the account.
+
+**Evidence:** My log-check script on a made-up sample log. IP
+`203.0.113.45` failed 24 times on `ali.raza` in under two minutes,
+then logged in successfully. This is simulated data, not a test of
+a real login page.
+
+![Password guessing evidence](evidence/f4-bruteforce.png)
+
+**Fix:** Limit failed logins by account and IP address, add
+multi-factor login, and alert on a success after many failures.
+Reset the password if this happens to a real account.
