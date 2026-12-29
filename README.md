@@ -33,3 +33,25 @@ and [Task 3 access control](https://github.com/atifilyas918191-beep/ironpulse-ta
 
 All data in this review is sample or practice lab data. No real
 IronPulse systems or customer data were used.
+
+## Deliverables
+- [Findings report](report.md)
+- [Secure coding checklist](checklist.md)
+- [Log-check script](check_log.py)
+- [Evidence](evidence/)
+- Screen recording: coming soon
+
+## How to run the log script
+1. Install Python 3.
+2. Click **Code > Download ZIP** and extract it.
+3. Open a terminal in the extracted folder and run:
+
+```
+python check_log.py sample_auth_bad.log
+```
+
+The script flags suspicious login lines, explains why, and prints a summary.
+
+## Sample data
+`sample_auth.log` and `sample_auth_bad.log` are generated sample data.
+They contain no real IronPulse or member data.
