@@ -39,7 +39,7 @@ IronPulse systems or customer data were used.
 - [Secure coding checklist](checklist.md)
 - [Log-check script](check_log.py)
 - [Evidence](evidence/)
-- Screen recording: coming soon
+- [Screen recording](walkthrough.mp4)
 
 ## How to run the log script
 1. Install Python 3.
